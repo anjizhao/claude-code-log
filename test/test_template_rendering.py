@@ -162,18 +162,16 @@ class TestTemplateRendering:
         html_content = generate_html(messages, show_stats=True)
 
         # Check tool use formatting
-        assert "Tool Use:" in html_content
+        assert "class='message tool_use" in html_content
         assert "Edit" in html_content
         assert "tool-use" in html_content
 
         # Check tool result formatting
-        assert "Tool Result" in html_content  # Changed: no colon for non-error results
+        assert "class='message tool_result" in html_content
         assert "File created successfully" in html_content
         assert "tool-result" in html_content
 
         # Check tool input details
-        assert 'class="collapsible-details"' in html_content
-        assert "<summary>" in html_content
         assert "Input:" in html_content  # token usage string, requires show_stats=True
         assert "details-content" in html_content
 

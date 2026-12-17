@@ -100,7 +100,7 @@ When processing a single file or directory, output goes to the same location as 
 
 ### Pi Transcript Support
 
-Pi transcript files are auto-detected by their format (first line contains `{"type": "session", ...}`). The tool normalizes Pi's format to the internal representation used for Claude Code, so all features (fold/unfold, copy buttons, timeline, caching, index pages) work the same way.
+Pi transcript files are auto-detected by their format (first line contains `{"type": "session", ...}`). The tool normalizes Pi's format to the internal representation used for Claude Code, so all features (fold/unfold, copy buttons, caching, index pages) work the same way.
 
 Pi-specific metadata is rendered as follows:
 - **Model changes** appear as inline system messages

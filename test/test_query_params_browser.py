@@ -160,34 +160,3 @@ class TestQueryParamsBrowser:
         assistant_toggle = page.locator('[data-type="assistant"]')
         expect(user_toggle).to_have_class(re.compile(r".*active.*"))
         expect(assistant_toggle).to_have_class(re.compile(r".*active.*"))
-
-    @pytest.mark.browser
-    def test_query_params_with_timeline(self, page: Page):
-        """Test that query parameters work correctly with timeline enabled."""
-        sidechain_file = Path("test/test_data/sidechain.jsonl")
-        messages = load_transcript(sidechain_file)
-        temp_file = self._create_temp_html(messages, "Query Params Timeline Test")
-
-        # Load page with filter query param including sidechain
-        # (sidechain messages require both sidechain AND their type filter)
-        page.goto(f"file://{temp_file}?filter=user,assistant,sidechain")
-
-        # Filter toolbar should be visible
-        filter_toolbar = page.locator(".filter-toolbar")
-        expect(filter_toolbar).to_be_visible()
-
-        # Enable timeline
-        page.locator("#toggleTimeline").click()
-        page.wait_for_selector(".vis-timeline", timeout=10000)
-
-        # Filters should still be applied
-        user_toggle = page.locator('[data-type="user"]')
-        assistant_toggle = page.locator('[data-type="assistant"]')
-        sidechain_toggle = page.locator('[data-type="sidechain"]')
-        expect(user_toggle).to_have_class(re.compile(r".*active.*"))
-        expect(assistant_toggle).to_have_class(re.compile(r".*active.*"))
-        expect(sidechain_toggle).to_have_class(re.compile(r".*active.*"))
-
-        # Timeline should show filtered content
-        timeline_items = page.locator(".vis-item")
-        assert timeline_items.count() > 0, "Timeline should have items"
