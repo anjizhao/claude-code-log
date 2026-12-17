@@ -44,7 +44,6 @@ claude_code_log/
     ├── transcript.html
     ├── index.html
     └── components/
-        └── timeline.html
 
 scripts/                # Development utilities
 test/test_data/         # Representative JSONL samples (Claude Code and Pi)
@@ -200,10 +199,6 @@ Uses Jinja2 templates for HTML generation:
 - **Session Navigation**: Table of contents with timestamp ranges and token summaries
 - **Message Rendering**: Handles different content types with appropriate formatting
 - **Token Display**: Shows usage for individual messages and session totals
-
-### Timeline Component
-
-The interactive timeline is implemented in JavaScript within `claude_code_log/templates/components/timeline.html`. When adding new message types or modifying CSS class generation, ensure the timeline's message type detection logic is updated accordingly.
 
 ## Cache System
 

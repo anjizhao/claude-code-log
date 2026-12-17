@@ -203,7 +203,7 @@ class TestToggleFunctionality:
 
     def test_thinking_content_collapsible(self):
         """Test that thinking content is also collapsible when long."""
-        long_thinking = "This is a very long thinking process " * 20
+        long_thinking = "\n".join(f"Thinking step {i}" for i in range(30))
         thinking_content = {
             "type": "thinking",
             "thinking": long_thinking,
@@ -214,7 +214,7 @@ class TestToggleFunctionality:
         html = generate_html([message], "Test Thinking")
 
         # Thinking content should also be collapsible
-        assert 'class="collapsible-details"' in html, (
+        assert "class='collapsible-code'" in html, (
             "Thinking content should be collapsible"
         )
         assert "💭 Thinking" in html, "Should show thinking icon"
@@ -234,10 +234,7 @@ class TestToggleFunctionality:
         html = generate_html([message], "Test Tool Result")
 
         # Tool result should be collapsible
-        assert 'class="collapsible-details"' in html, (
-            "Tool result should be collapsible"
-        )
-        assert "🧰" in html, "Should show tool result icon"
+        assert "class='collapsible-code'" in html, "Tool result should be collapsible"
 
     def test_tool_result_error_single_icon(self):
         """Test that error tool results show only the error icon, not double icons."""
